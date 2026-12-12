@@ -1,5 +1,30 @@
 # AccessSentinel
 
+
+## Live Demo
+
+**Live Application:** https://access-sentinel-xi.vercel.app/
+
+**Backend API:** https://accesssentinel-api.onrender.com/
+
+## Project Overview
+
+AccessSentinel is an Identity and Access Management (IAM) security review tool that identifies access risks, evaluates user-role assignments, and supports security review workflows.
+
+Built using React, Vite, FastAPI, and SQLite.
+
+## Security References
+
+Detection rules are informed by NIST SP 800-53 access-control principles:
+
+- AC-2 – Account Management
+- AC-3 – Access Enforcement
+- AC-5 – Separation of Duties
+- AC-6 – Least Privilege
+
+The application uses fictional sample data for demonstration.
+
+
 ### IAM Security Review Tool
 
 AccessSentinel is a web-based Identity and Access Management (IAM) security review tool that helps identify access-related risks in employee accounts, roles, and permissions.

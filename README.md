@@ -6,6 +6,7 @@ AccessSentinel is a web-based Identity and Access Management (IAM) security revi
 
 ## Features
 
+
 - Import IAM data using CSV files.
 - Run automated access risk assessments.
 - Identify security findings using predefined detection rules.
@@ -14,6 +15,10 @@ AccessSentinel is a web-based Identity and Access Management (IAM) security revi
 - Update finding review statuses.
 - View dashboard statistics.
 - Export findings as CSV and PDF reports.
+## Application Preview
+
+![AccessSentinel Dashboard](docs/screenshots/dashboard.jpeg)
+
 
 ## Detection Rules
 

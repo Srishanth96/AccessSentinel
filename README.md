@@ -21,7 +21,10 @@ Built using React, Vite, FastAPI, and SQLite.
 - View dashboard statistics.
 - Export findings as CSV and PDF reports.
 
+## Application Preview
+
 ![AccessSentinel Dashboard](https://github.com/Srishanth96/AccessSentinel/raw/main/docs/screenshots/dashboard.jpeg)
+
 ## Detection Rules
 
 | Rule ID | Description |
@@ -36,20 +39,22 @@ Built using React, Vite, FastAPI, and SQLite.
 
 Detection rules are informed by NIST SP 800-53 access-control principles:
 
-- AC-2 – Account Management
-- AC-3 – Access Enforcement
-- AC-5 – Separation of Duties
-- AC-6 – Least Privilege
+- **AC-2** – Account Management
+- **AC-3** – Access Enforcement
+- **AC-5** – Separation of Duties
+- **AC-6** – Least Privilege
 
 The application uses fictional sample data for demonstration.
 
 ## Technology Stack
 
-- **Frontend:** React, Vite, JavaScript, CSS
-- **Backend:** Python, FastAPI
-- **Database:** SQLite
-- **Testing:** Pytest
-- **Version Control:** Git and GitHub
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite, JavaScript, CSS |
+| Backend | Python, FastAPI |
+| Database | SQLite |
+| Testing | Pytest |
+| Version Control | Git and GitHub |
 
 ## Project Structure
 
@@ -58,6 +63,7 @@ AccessSentinel/
 ├── data/
 │   └── sample/
 ├── docs/
+│   └── screenshots/
 ├── frontend/
 ├── src/
 │   └── accesssentinel/
@@ -68,21 +74,41 @@ AccessSentinel/
 
 ## Running the Project Locally
 
+### Prerequisites
+
+- Python 3
+- Node.js and npm
+- Git
+
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/Srishanth96/AccessSentinel.git
 cd AccessSentinel
+```
 
+### 2. Set up and start the backend
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn accesssentinel.main:app --reload --app-dir src
+```
 
 Backend API documentation:
 
 http://127.0.0.1:8000/docs
 
-cd frontend
+### 3. Set up and start the frontend
+
+Open another terminal from the project directory:
+
+```bash
+cd AccessSentinel/frontend
 npm install
 npm run dev
+```
 
 Open the local frontend URL shown in the terminal.
 
@@ -90,11 +116,11 @@ Open the local frontend URL shown in the terminal.
 
 Sample CSV datasets are available in `data/sample/`:
 
-- users.csv
-- roles.csv
-- permissions.csv
-- assignments.csv
-- role_permissions.csv
+- `users.csv`
+- `roles.csv`
+- `permissions.csv`
+- `assignments.csv`
+- `role_permissions.csv`
 
 Import the datasets through the application before running the assessment.
 
@@ -106,12 +132,20 @@ From the project root:
 PYTHONPATH=src .venv/bin/python -m pytest tests/ -q
 ```
 
+## Production Build
+
+From the project root:
+
+```bash
 cd frontend
 npm run build
+```
 
 ## Project Status
 
-This is an academic portfolio project developed to demonstrate IAM fundamentals, access review workflows, and basic automated access risk detection.
+AccessSentinel is an academic portfolio project developed to demonstrate IAM fundamentals, access review workflows, and basic automated access risk detection.
+
+It uses fictional sample data and is intended for demonstration and learning purposes.
 
 ## Author
 
@@ -119,4 +153,6 @@ This is an academic portfolio project developed to demonstrate IAM fundamentals,
 
 B.Tech – Computer Science and Engineering (AI & ML)
 
-[GitHub Repository](https://github.com/Srishanth96/AccessSentinel)
+**GitHub:** https://github.com/Srishanth96/AccessSentinel
+
+**Live Project:** https://access-sentinel-xi.vercel.app/

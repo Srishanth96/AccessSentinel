@@ -21,10 +21,7 @@ Built using React, Vite, FastAPI, and SQLite.
 - View dashboard statistics.
 - Export findings as CSV and PDF reports.
 
-## Application Preview
-
 ![AccessSentinel Dashboard](https://github.com/Srishanth96/AccessSentinel/raw/main/docs/screenshots/dashboard.jpeg)
-
 ## Detection Rules
 
 | Rule ID | Description |
@@ -71,35 +68,21 @@ AccessSentinel/
 
 ## Running the Project Locally
 
-### 1. Clone the repository
-
-```bash
 git clone https://github.com/Srishanth96/AccessSentinel.git
 cd AccessSentinel
-```
 
-### 2. Start the backend
-
-```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn accesssentinel.main:app --reload --app-dir src
-```
 
 Backend API documentation:
 
 http://127.0.0.1:8000/docs
 
-### 3. Start the frontend
-
-Open another terminal from the project directory:
-
-```bash
-cd AccessSentinel/frontend
+cd frontend
 npm install
 npm run dev
-```
 
 Open the local frontend URL shown in the terminal.
 
@@ -123,13 +106,8 @@ From the project root:
 PYTHONPATH=src .venv/bin/python -m pytest tests/ -q
 ```
 
-## Production Build
-
-From the frontend directory:
-
-```bash
+cd frontend
 npm run build
-```
 
 ## Project Status
 

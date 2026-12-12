@@ -1,0 +1,9 @@
+employee_id,account_status,department,job_role,last_login,employment_status
+E001,Active,IT,System Administrator,2026-12-10,Active
+E002,Active,Finance,Accountant,2026-12-09,Active
+E003,Active,HR,HR Executive,2026-08-01,Active
+E004,Active,IT,Security Analyst,2026-12-08,Active
+E005,Disabled,Finance,Accountant,2026-11-20,Active
+E006,Active,IT,Network Engineer,2026-12-05,Terminated
+E007,Active,Sales,Sales Executive,2026-12-07,Active
+E008,Active,IT,Developer,2026-06-15,Active

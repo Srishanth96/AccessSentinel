@@ -1,0 +1,11 @@
+permission_id,permission_name,description
+P001,User Management,Create and manage user accounts
+P002,Financial Reports,View financial reports
+P003,Payroll Access,Access employee payroll records
+P004,Security Monitoring,Monitor security events
+P005,Network Configuration,Manage network settings
+P006,HR Records,Access employee HR records
+P007,Sales Dashboard,View sales performance data
+P008,Source Code Access,Access development repositories
+P009,Database Administration,Manage organizational databases
+P010,Admin Privileges,Full administrative access

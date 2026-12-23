@@ -24,18 +24,20 @@ const DATASETS = [
     columns: "permission_id, permission_name, description",
   },
   {
-    value: "assignments",
-    label: "Assignments",
-    description: "Permissions currently assigned to employees.",
-    columns: "employee_id, role_id, permission_id",
-  },
-  {
     value: "role_permissions",
     label: "Role permissions",
     description: "Permissions approved for each role.",
     columns: "role_id, permission_id",
   },
+  {
+    value: "assignments",
+    label: "Assignments",
+    description: "Permissions currently assigned to employees.",
+    columns: "employee_id, role_id, permission_id",
+  },
 ];
+
+const DEMO_DATA_URL = `${import.meta.env.BASE_URL}demo-data/`;
 
 const STATUS_OPTIONS = ["Open", "Under Review", "Resolved"];
 
@@ -307,6 +309,17 @@ function App() {
           <div className="shield-icon">◇</div>
         </section>
 
+        <section className="quick-actions demo-banner" aria-label="Sample dataset">
+          <div>
+            <span className="section-kicker">TRY THE DEMO</span>
+            <h3>Explore AccessSentinel with fictional IAM data</h3>
+            <p>Download the five ready-to-import CSV files and discover realistic access risks.</p>
+          </div>
+          <button className="primary-button" onClick={() => setPage("Data Import")}>
+            Try sample dataset →
+          </button>
+        </section>
+
         <section className="stats-grid">
           <div className="stat-card">
             <div className="stat-topline">
@@ -443,6 +456,21 @@ function App() {
 
     return (
       <section className="import-layout">
+        <div className="assessment-card demo-dataset-card">
+          <div>
+            <span className="section-kicker">SAMPLE DATASET</span>
+            <h2>Try a real access review scenario</h2>
+            <p>Download five fictional CSV files, then import each file in the order shown below.</p>
+            <p className="demo-safety-note">This is a shared demo workspace. Never upload real employee or confidential data.</p>
+          </div>
+          <a
+            className="primary-button"
+            href={`${DEMO_DATA_URL}accesssentinel-sample-data.zip`}
+            download="accesssentinel-sample-data.zip"
+          >
+            Download sample data (ZIP)
+          </a>
+        </div>
         <div className="import-card">
           <div className="section-heading">
             <div>
@@ -513,9 +541,12 @@ function App() {
             {DATASETS.map((item, index) => (
               <div className="dataset-item" key={item.value}>
                 <span className="dataset-number">{index + 1}</span>
-                <div>
+                <div className="dataset-item-details">
                   <strong>{item.label}</strong>
                   <small>{item.columns}</small>
+                  <a className="sample-file-link" href={`${DEMO_DATA_URL}${item.value}.csv`} download={`${item.value}.csv`}>
+                    Download {item.value}.csv
+                  </a>
                 </div>
               </div>
             ))}

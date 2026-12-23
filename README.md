@@ -114,15 +114,18 @@ Open the local frontend URL shown in the terminal.
 
 ## Sample Data
 
-Sample CSV datasets are available in `data/sample/`:
+### Try the live demo
 
-- `users.csv`
-- `roles.csv`
-- `permissions.csv`
-- `assignments.csv`
-- `role_permissions.csv`
+1. Open [AccessSentinel](https://access-sentinel-xi.vercel.app/) and select **Try sample dataset** on the dashboard.
+2. Download and extract the [sample dataset ZIP](frontend/public/demo-data/accesssentinel-sample-data.zip).
+3. Import the CSV files in the order shown in the application: Users, Roles, Permissions, Role permissions, and Assignments.
+4. Run the assessment, review the findings, and export a report.
 
-Import the datasets through the application before running the assessment.
+The demo contains nine fictional employees and is designed to exercise all five access review rules. On a clean database, it produces seven findings using the December 2026 reference dates; inactivity findings can vary over time.
+
+**Note:** The hosted demo uses a shared workspace. Use fictional data only and never upload real employee records or confidential information.
+
+The original local sample files remain available in `data/sample/`.
 
 ## Running Tests
 

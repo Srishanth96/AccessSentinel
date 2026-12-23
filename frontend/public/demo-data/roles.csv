@@ -1,0 +1,8 @@
+role_id,role_name,department
+R001,System Administrator,IT
+R002,Accountant,Finance
+R003,HR Executive,HR
+R004,Security Analyst,IT
+R005,Network Engineer,IT
+R006,Sales Executive,Sales
+R007,Developer,IT

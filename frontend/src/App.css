@@ -1108,3 +1108,37 @@ td select:focus {
 .sample-file-link:focus-visible {
   color: #1746a2;
 }
+
+/* Keep the workspace usable while the hosted API starts. */
+.status-dot.connecting {
+  background: #fbbf24;
+}
+
+.connection-banner {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border: 1px solid #d6e1f5;
+  border-radius: 10px;
+  background: #f5f8fd;
+  color: #24344e;
+}
+
+.connection-banner p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.report-button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.status-dot.connecting ~ .online-label {
+  color: #fde68a;
+}
+
+.status-dot.offline ~ .online-label {
+  color: #fecaca;
+}

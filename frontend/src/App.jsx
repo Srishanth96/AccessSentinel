@@ -45,7 +45,7 @@ function App() {
   const [page, setPage] = useState("Dashboard");
   const [summary, setSummary] = useState(null);
   const [findings, setFindings] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [apiStatus, setApiStatus] = useState("connecting");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -57,15 +57,20 @@ function App() {
   const [dataset, setDataset] = useState("users");
   const [selectedFile, setSelectedFile] = useState(null);
 
-  async function loadDashboard(showLoading = false) {
-    if (showLoading) setLoading(true);
+  const apiReady = apiStatus === "connected";
+  const loading = apiStatus === "connecting";
+
+  async function loadDashboard() {
+    setApiStatus("connecting");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 90000);
 
     try {
       setError("");
 
       const [summaryResponse, findingsResponse] = await Promise.all([
-        fetch(`${API_URL}/api/dashboard/summary`),
-        fetch(`${API_URL}/api/findings`),
+        fetch(`${API_URL}/api/dashboard/summary`, { signal: controller.signal }),
+        fetch(`${API_URL}/api/findings`, { signal: controller.signal }),
       ]);
 
       if (!summaryResponse.ok || !findingsResponse.ok) {
@@ -77,17 +82,19 @@ function App() {
 
       setSummary(summaryData);
       setFindings(findingsData.findings || []);
+      setApiStatus("connected");
     } catch {
-      setError(
-        "Could not connect to the API. Make sure the FastAPI server is running."
-      );
+      setApiStatus("offline");
     } finally {
-      setLoading(false);
+      controller.abort();
+      clearTimeout(timeout);
     }
   }
 
   useEffect(() => {
-    loadDashboard(true);
+    // Let the initial workspace render before requesting live data.
+    const timer = setTimeout(() => loadDashboard(), 0);
+    return () => clearTimeout(timer);
   }, []);
 
   async function updateStatus(findingId, status) {
@@ -226,6 +233,14 @@ function App() {
   });
 
   function FindingsTable({ items }) {
+    if (!apiReady) {
+      return (
+        <div className="empty-state">
+          <h3>{loading ? "Connecting to the backend…" : "Findings unavailable"}</h3>
+          <p>Live findings will appear once the backend is connected.</p>
+        </div>
+      );
+    }
     if (items.length === 0) {
       return (
         <div className="empty-state">
@@ -277,6 +292,7 @@ function App() {
                     onChange={(event) =>
                       updateStatus(finding.finding_id, event.target.value)
                     }
+                    disabled={!apiReady || busy}
                     aria-label={`Update status for ${finding.employee_id}`}
                   >
                     {STATUS_OPTIONS.map((status) => (
@@ -326,7 +342,7 @@ function App() {
               <p>Total findings</p>
               <span className="stat-symbol">▤</span>
             </div>
-            <h2>{summary?.total_findings ?? "—"}</h2>
+            <h2>{apiReady ? (summary?.total_findings ?? "—") : "—"}</h2>
             <span>Identified access risks</span>
           </div>
 
@@ -335,7 +351,7 @@ function App() {
               <p>Critical</p>
               <span className="stat-symbol">!</span>
             </div>
-            <h2>{summary?.by_severity?.Critical ?? 0}</h2>
+            <h2>{apiReady ? (summary?.by_severity?.Critical ?? 0) : "—"}</h2>
             <span>Immediate attention</span>
           </div>
 
@@ -344,7 +360,7 @@ function App() {
               <p>High</p>
               <span className="stat-symbol">↑</span>
             </div>
-            <h2>{summary?.by_severity?.High ?? 0}</h2>
+            <h2>{apiReady ? (summary?.by_severity?.High ?? 0) : "—"}</h2>
             <span>Priority review</span>
           </div>
 
@@ -353,7 +369,7 @@ function App() {
               <p>Medium</p>
               <span className="stat-symbol">○</span>
             </div>
-            <h2>{summary?.by_severity?.Medium ?? 0}</h2>
+            <h2>{apiReady ? (summary?.by_severity?.Medium ?? 0) : "—"}</h2>
             <span>Review recommended</span>
           </div>
 
@@ -362,7 +378,7 @@ function App() {
               <p>Low</p>
               <span className="stat-symbol">↓</span>
             </div>
-            <h2>{summary?.by_severity?.Low ?? 0}</h2>
+            <h2>{apiReady ? (summary?.by_severity?.Low ?? 0) : "—"}</h2>
             <span>Informational risks</span>
           </div>
         </section>
@@ -406,7 +422,7 @@ function App() {
             <p>Search, filter and manage detected access risks.</p>
           </div>
           <span className="finding-count">
-            {filteredFindings.length} of {findings.length} findings
+            {apiReady ? `${filteredFindings.length} of ${findings.length} findings` : "Findings unavailable"}
           </span>
         </div>
 
@@ -524,7 +540,7 @@ function App() {
             <button
               type="submit"
               className="primary-button"
-              disabled={busy || !selectedFile}
+              disabled={!apiReady || busy || !selectedFile}
             >
               {busy ? "Please wait..." : "Upload dataset"}
             </button>
@@ -574,7 +590,7 @@ function App() {
           <button
             className="primary-button assessment-button"
             onClick={runAssessment}
-            disabled={busy}
+            disabled={!apiReady || busy}
           >
             {busy ? "Processing..." : "Run assessment →"}
           </button>
@@ -603,7 +619,8 @@ function App() {
             </p>
             <a
               className="report-button"
-              href={`${API_URL}/api/reports/findings.csv`}
+              href={apiReady ? `${API_URL}/api/reports/findings.csv` : undefined}
+              aria-disabled={!apiReady}
             >
               Download CSV
             </a>
@@ -618,7 +635,8 @@ function App() {
             </p>
             <a
               className="report-button"
-              href={`${API_URL}/api/reports/findings.pdf`}
+              href={apiReady ? `${API_URL}/api/reports/findings.pdf` : undefined}
+              aria-disabled={!apiReady}
             >
               Download PDF
             </a>
@@ -631,19 +649,9 @@ function App() {
             Reports are generated from the findings currently stored in the
             AccessSentinel database.
           </p>
-          <p>Total findings: {findings.length}</p>
+          <p>Total findings: {apiReady ? findings.length : "—"}</p>
         </div>
       </section>
-    );
-  }
-
-  if (loading) {
-    return (
-      <main className="page-loading">
-        <div className="loading-mark">A</div>
-        <h2>AccessSentinel</h2>
-        <p>Loading security workspace...</p>
-      </main>
     );
   }
 
@@ -682,10 +690,10 @@ function App() {
         </nav>
 
         <div className="sidebar-footer">
-          <span className={`status-dot ${error ? "offline" : ""}`} />
+          <span className={`status-dot ${apiStatus}`} />
           <span>API monitoring</span>
-          <span className="online-label">
-            {error ? "Check API" : "Connected"}
+          <span className="online-label" aria-live="polite">
+            {loading ? "Connecting…" : apiReady ? "Connected" : "Offline"}
           </span>
         </div>
       </aside>
@@ -700,11 +708,24 @@ function App() {
           <button
             className="refresh-button"
             onClick={() => loadDashboard()}
-            disabled={busy}
+            disabled={busy || loading}
           >
             ↻ Refresh
           </button>
         </header>
+
+        {!apiReady && (
+          <div className="connection-banner" role="status">
+            <div>
+              <strong>{loading ? "Connecting to the backend" : "Backend unavailable"}</strong>
+              <p>
+                {loading
+                  ? "The hosted API may take up to a minute to start. You can explore the workspace and download sample data while it connects."
+                  : "Sample downloads are available. Live findings, uploads and reports require the API. Select Refresh to try again."}
+              </p>
+            </div>
+          </div>
+        )}
 
         {error && (
           <div className="error-banner" role="alert">

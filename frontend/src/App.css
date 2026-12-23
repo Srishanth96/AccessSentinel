@@ -1073,3 +1073,38 @@ td select:focus {
     align-items: flex-start;
   }
 }
+
+/* Public demonstration dataset */
+.demo-banner {
+  margin-bottom: 24px;
+  border-color: #c9dcfb;
+  background: #f5f8fd;
+}
+
+.demo-dataset-card {
+  background: #f5f8fd;
+}
+
+.demo-dataset-card .demo-safety-note {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.dataset-item-details {
+  min-width: 0;
+}
+
+.sample-file-link {
+  display: inline-block;
+  margin-top: 5px;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.sample-file-link:hover,
+.sample-file-link:focus-visible {
+  color: #1746a2;
+}
